@@ -36,8 +36,11 @@ self.onmessage = async e => {
       api.SetImageFile();
       const text = api.GetUTF8Text();
       const conf = api.MeanTextConf();
+      let tsv = '';
+      try { tsv = api.GetTSVText(0); } catch (e) {} // 每个词的位置和可信度，用来删乱码
       api.Clear();
-      post({id, ok: true, text, conf});
+      post({id, ok: true, text, conf, tsv});
+      return;
     }
   } catch (err) {
     post({id, ok: false, err: String((err && err.message) || err)});
